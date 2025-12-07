@@ -1,3 +1,4 @@
+//declarations
 const screen = document.querySelector(".screen");
 const numberBtn = document.querySelectorAll(".numbers");
 const signBtn = document.querySelectorAll(".signs");
@@ -7,45 +8,136 @@ let storedNum = null;
 let storedOp = null;
 let newNum = null;
 let total = null;
+//reset flag
+let shouldResetScreen = false;
 
 //numbers adding their value to the screen
 numberBtn.forEach((button) => {
   button.addEventListener("click", () => {
+    //guard against error strings being parsed. clear flag trigger
+    if (
+      screen.textContent === "Really bro..." ||
+      screen.textContent === "Stop that." ||
+      screen.textContent === "Operator Error" ||
+      shouldResetScreen
+    ) {
+      screen.textContent = "";
+      shouldResetScreen = false;
+    }
+    //guard agaist multiple decimap points
+    if (button.textContent === "." && screen.textContent.includes(".")) {
+      return;
+    }
+
     screen.textContent += button.textContent;
   });
 });
 
-//ce wipes screen
+//ce wipes screen and removes stored values. clear flag triggered
 clearBtn.addEventListener("click", () => {
   screen.textContent = "";
+  storedNum = null;
+  storedOp = null;
+  newNum = null;
+  total = null;
+  shouldResetScreen = false;
 });
 
-//backspace button removes last
+//backspace button removes last or removes error message completely. clear flag triggered
 backspaceBtn.addEventListener("click", () => {
-  screen.textContent = screen.textContent.slice(0, -1);
+  if (
+    screen.textContent === "Really bro..." ||
+    screen.textContent === "Stop that." ||
+    screen.textContent === "Operator Error" ||
+    shouldResetScreen
+  ) {
+    screen.textContent = "";
+    shouldResetScreen = false;
+  } else {
+    screen.textContent = screen.textContent.slice(0, -1);
+  }
 });
 
 //store input and wipes screen when sign button pressed includes = function to perform operations
 signBtn.forEach((button) => {
   button.addEventListener("click", () => {
     const value = button.textContent;
+    //guard against error messages taken as input
+    if (
+      screen.textContent === "Really bro..." ||
+      screen.textContent === "Stop that." ||
+      screen.textContent === "Operator Error"
+    ) {
+      storedNum = null;
+      storedOp = null;
+      newNum = null;
+      shouldResetScreen = true;
+      return;
+    }
+    //guard against operator being stored when pressed first
+    if (screen.textContent === "" && storedNum === null) {
+      return;
+    }
+    //computation on = press
     if (value === "=") {
+      //guard against no operation input and decimal points being used with operations
       if (storedOp === null) return;
       newNum = parseFloat(screen.textContent);
+      if (Number.isNaN(newNum)) {
+        return;
+      }
       if (storedOp === "+") {
+        //guard against 1+1 for fun
+        if (storedNum === 1 && newNum === 1 && storedOp === "+") {
+          screen.textContent = "Really bro...";
+          return;
+        }
         total = storedNum + newNum;
       } else if (storedOp === "-") {
         total = storedNum - newNum;
       } else if (storedOp === "*") {
         total = storedNum * newNum;
       } else if (storedOp === "/") {
+        //guard against divind by 0
+        if (storedOp === "/" && newNum === 0) {
+          screen.textContent = "Stop that.";
+          return;
+        }
         total = storedNum / newNum;
       }
+      //rounding to 6 decimal places
+      if (typeof total === "number") {
+        total = Math.round(total * 1e6) / 1e6;
+      }
+      //wiping screen when new number or operator after calculation. reset flag triggered
       screen.textContent = total;
+      storedNum = total;
+      storedOp = null;
+      newNum = null;
+      shouldResetScreen = true;
     } else {
-      storedNum = parseFloat(screen.textContent);
+      if (screen.textContent === "" && storedNum === null) {
+        return;
+      }
+      //guard against two operators being pressed in succession. reset flag triggered
+      if (screen.textContent === "" && storedNum !== null) {
+        screen.textContent = "Operator Error";
+        storedNum = null;
+        storedOp = null;
+        newNum = null;
+        shouldResetScreen = true;
+        return;
+      }
+      //check to make sure numbers get parsed and not error messages being used as calculations
+      const current = parseFloat(screen.textContent);
+      if (Number.isNaN(current)) {
+        return;
+      }
+      //output and reset flag trigger
+      storedNum = current;
       storedOp = value;
       screen.textContent = "";
+      shouldResetScreen = false;
     }
   });
 });
