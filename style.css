@@ -1,0 +1,56 @@
+.container {
+  border-radius: 5%;
+  background-color: darkolivegreen;
+  height: 500px;
+  width: 350px;
+  border: solid black 5px;
+}
+
+.screen {
+  border-radius: 5%;
+  background-color: white;
+  flex-grow: 1;
+  height: 50px;
+  border: solid black 5px;
+  border-top: solid black 5px;
+  margin: 5px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.backspace {
+  flex-grow: 1;
+  border-radius: 15%;
+  background-color: chocolate;
+}
+
+.clear {
+  flex-grow: 1;
+  border-radius: 15%;
+  background-color: chocolate;
+}
+
+button {
+  font-size: 30px;
+  font-weight: 700;
+  border: 2px solid black;
+  border-radius: 25%;
+  flex-grow: 1;
+  height: 60px;
+  margin: 5px;
+}
+.numbers {
+  background-color: darkgray;
+}
+
+.signs {
+  background-color: darkorange;
+}
+
+button:hover {
+  transform: scale(1.1);
+  transition: 0.2s;
+}
