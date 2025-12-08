@@ -1,5 +1,17 @@
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+}
+
 .container {
-  border-radius: 5%;
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
   background-color: darkolivegreen;
   height: 500px;
   width: 350px;
@@ -10,13 +22,14 @@
   text-align: right;
   font-size: 40px;
   font-weight: bold;
-  border-radius: 5%;
+  border-radius: 8px;
   background-color: white;
   flex-grow: 1;
   height: 50px;
   border: solid black 5px;
   border-top: solid black 5px;
   margin: 5px;
+  overflow: hidden;
 }
 
 .row {
@@ -26,13 +39,13 @@
 
 .backspace {
   flex-grow: 1;
-  border-radius: 15%;
+  border-radius: 8px;
   background-color: chocolate;
 }
 
 .clear {
   flex-grow: 1;
-  border-radius: 15%;
+  border-radius: 8px;
   background-color: chocolate;
 }
 
@@ -40,17 +53,19 @@ button {
   font-size: 30px;
   font-weight: 700;
   border: 2px solid black;
-  border-radius: 25%;
+  border-radius: 8px;
   flex-grow: 1;
   height: 60px;
   margin: 5px;
 }
 .numbers {
-  background-color: darkgray;
+  background-color: #555;
+  color: #fff;
 }
 
 .signs {
-  background-color: darkorange;
+  background: #f39c12;
+  color: #111;
 }
 
 button:hover {
