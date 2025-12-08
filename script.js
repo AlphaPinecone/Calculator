@@ -147,6 +147,7 @@ document.addEventListener("keydown", (e) => {
   const key = e.key;
   //handles numbers
   if ((key >= "0" && key <= "9") || key === ".") {
+    e.preventDefault();
     document.querySelector(`.numbers[data-key="${key}"]`)?.click();
     return;
   }
@@ -158,21 +159,25 @@ document.addEventListener("keydown", (e) => {
     "/": "/",
   };
   if (opMap[key]) {
+    e.preventDefault();
     document.querySelector(`.signs[data-key="${key}"]`)?.click();
     return;
   }
   //handles = (enter)
   if (key === "Enter") {
+    e.preventDefault();
     document.querySelector(`.signs[data-key="="]`)?.click();
     return;
   }
   //handles backspace
   if (key === "Backspace") {
+    e.preventDefault();
     backspaceBtn.click();
     return;
   }
   //handles escape and space clearing
   if (key === "Escape" || key === " ") {
+    e.preventDefault();
     clearBtn.click();
     return;
   }
