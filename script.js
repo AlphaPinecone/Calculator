@@ -116,10 +116,12 @@ signBtn.forEach((button) => {
       newNum = null;
       shouldResetScreen = true;
     } else {
+      // ignore operator if pressed first with no number
       if (screen.textContent === "" && storedNum === null) {
         return;
       }
-      //guard against two operators being pressed in succession. reset flag triggered
+
+      // guard against two operators being pressed in succession. reset flag triggered
       if (screen.textContent === "" && storedNum !== null) {
         screen.textContent = "Operator Error";
         storedNum = null;
@@ -128,13 +130,53 @@ signBtn.forEach((button) => {
         shouldResetScreen = true;
         return;
       }
-      //check to make sure numbers get parsed and not error messages being used as calculations
+
+      // parse the current number on screen
       const current = parseFloat(screen.textContent);
       if (Number.isNaN(current)) {
         return;
       }
-      //output and reset flag trigger
-      storedNum = current;
+
+      // if there is already a stored number and operator, perform an intermediate calculation
+      if (storedNum !== null) {
+        if (storedOp === "+") {
+          // guard against 1+1 for fun
+          if (storedNum === 1 && current === 1 && storedOp === "+") {
+            screen.textContent = "Really bro...";
+            storedNum = null;
+            storedOp = null;
+            newNum = null;
+            shouldResetScreen = true;
+            return;
+          }
+          storedNum = storedNum + current;
+        } else if (storedOp === "-") {
+          storedNum = storedNum - current;
+        } else if (storedOp === "*") {
+          storedNum = storedNum * current;
+        } else if (storedOp === "/") {
+          // guard against dividing by 0
+          if (current === 0) {
+            screen.textContent = "Stop that.";
+            storedNum = null;
+            storedOp = null;
+            newNum = null;
+            shouldResetScreen = true;
+            return;
+          }
+          storedNum = storedNum / current;
+        }
+
+        // rounding to 6 decimal places
+        if (typeof storedNum === "number") {
+          storedNum = Math.round(storedNum * 1e6) / 1e6;
+        }
+      } else {
+        // first operator: just store the current number
+        storedNum = current;
+      }
+
+      // store the new operator and prepare for the next operand
       storedOp = value;
       screen.textContent = "";
       shouldResetScreen = false;
