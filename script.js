@@ -141,3 +141,39 @@ signBtn.forEach((button) => {
     }
   });
 });
+
+//keyboard input
+document.addEventListener("keydown", (e) => {
+  const key = e.key;
+  //handles numbers
+  if ((key >= "0" && key <= "9") || key === ".") {
+    document.querySelector(`.numbers[data-key="${key}"]`)?.click();
+    return;
+  }
+  //handles operations
+  const opMap = {
+    "+": "+",
+    "-": "-",
+    "*": "*",
+    "/": "/",
+  };
+  if (opMap[key]) {
+    document.querySelector(`.signs[data-key="${key}"]`)?.click();
+    return;
+  }
+  //handles = (enter)
+  if (key === "Enter") {
+    document.querySelector(`.signs[data-key="="]`)?.click();
+    return;
+  }
+  //handles backspace
+  if (key === "Backspace") {
+    backspaceBtn.click();
+    return;
+  }
+  //handles escape and space clearing
+  if (key === "Escape" || key === " ") {
+    clearBtn.click();
+    return;
+  }
+});
